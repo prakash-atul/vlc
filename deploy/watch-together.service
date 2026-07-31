@@ -1,0 +1,13 @@
+[Unit]
+Description=Watch Together relay
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/watch_together
+ExecStart=/opt/watch_together/.venv/bin/uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
