@@ -53,8 +53,17 @@ Health check: `http://localhost:8000/health`.
 
 ### 2. Start a client (once per person)
 
+By default the client connects to the hosted relay at `wss://vlc.wily.in/ws`,
+so no configuration is needed:
+
 ```powershell
-# Optional: point at a deployed relay instead of localhost
+python -m client.main
+```
+
+To use a relay you run yourself (e.g. the local server from step 1), override
+the endpoint:
+
+```powershell
 $env:WATCH_TOGETHER_WS_URL = "ws://localhost:8000/ws"
 python -m client.main
 ```
@@ -76,7 +85,7 @@ python -m client.main
 
 | Variable                  | Side    | Default                  | Meaning                    |
 |---------------------------|---------|--------------------------|----------------------------|
-| `WATCH_TOGETHER_WS_URL`   | client  | `ws://localhost:8000/ws` | Relay endpoint             |
+| `WATCH_TOGETHER_WS_URL`   | client  | `wss://vlc.wily.in/ws`   | Relay endpoint             |
 | `WATCH_TOGETHER_PORT`     | backend | `8000`                   | Server port                |
 | `WATCH_TOGETHER_HOST`     | backend | `0.0.0.0`                | Server bind address        |
 | `WATCH_TOGETHER_CORS`     | backend | `*`                      | Allowed CORS origins       |

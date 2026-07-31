@@ -32,8 +32,9 @@ RECONNECT_INITIAL_DELAY_SECONDS: float = 1.0
 RECONNECT_MAX_DELAY_SECONDS: float = 15.0
 
 # --- Networking defaults --------------------------------------------------
-DEFAULT_WS_URL: str = "ws://localhost:8000/ws"
-"""Default server endpoint; override via the WATCH_TOGETHER_WS_URL env var."""
+DEFAULT_WS_URL: str = "wss://vlc.wily.in/ws"
+"""Default server endpoint; override via the WATCH_TOGETHER_WS_URL env var
+(e.g. ``ws://localhost:8000/ws`` when running the relay locally)."""
 
 # --- Media ----------------------------------------------------------------
 VIDEO_EXTENSIONS: frozenset[str] = frozenset(
